@@ -1,0 +1,12 @@
+[
+  {
+    "id": "unit-1",
+    "title": "單元一：第一課（探索與日常）",
+    "file": "unit-1.json"
+  },
+  {
+    "id": "unit-2",
+    "title": "單元二：第二課（校園與問候）",
+    "file": "unit-2.json"
+  }
+]

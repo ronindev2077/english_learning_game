@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "名詞 · /ˈlaɪbreri/",
+    "cn": "圖書館",
+    "answerText": "LIBRARY",
+    "tokens": ["L", "I", "B", "R", "A", "R", "Y"],
+    "scrambled": ["R", "A", "L", "Y", "B", "I", "R"],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 2,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "我每天早上八點去上學。",
+    "answerText": "I go to school at eight every morning.",
+    "tokens": ["I", "go", "to", "school", "at", "eight", "every", "morning."],
+    "scrambled": ["school", "I", "every", "at", "go", "morning.", "to", "eight"],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 3,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "請問這支筆多少錢？",
+    "answerText": "How much is this pen?",
+    "prefix": "How",
+    "suffix": "is this pen?",
+    "blankAnswer": "much",
+    "options": ["much", "many", "old", "long"],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 4,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：早安，今天過得好嗎？）",
+    "answerText": "Good morning, how are you today?",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 5,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：早晨；早上）",
+    "answerText": "morning",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  }
+]

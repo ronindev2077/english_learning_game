@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文互動學習遊戲 — 護眼深色版</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body tabindex="0">
+  <main id="app" class="app-container">
+    <!-- Unit / Lesson Selector Bar -->
+    <div class="unit-bar">
+      <div class="unit-select-wrap">
+        <span class="unit-label">📚 單元</span>
+        <select id="unit-select" class="unit-select" onchange="onUnitChange(this.value)">
+          <option value="">載入單元中…</option>
+        </select>
+      </div>
+      <button type="button" onclick="openStudio()" class="studio-trigger-btn" title="管理單元與新增題目">
+        ⚙️ 題庫管理 / 新增
+      </button>
+    </div>
+
+    <!-- Top Bar: Progress & Streak/Score -->
+    <header class="top-bar">
+      <div class="progress-wrap">
+        <span id="q-counter" class="q-counter">1 / 6</span>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="stats-wrap">
+        <div class="stat-pill stat-streak">
+          <span>🔥</span>
+          <span>連對 <span id="streak-val">0</span></span>
+        </div>
+        <div class="stat-pill stat-score">
+          <span>⭐</span>
+          <span><span id="score-val">0</span> 分</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game View -->
+    <section id="game-view" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="mode-info">
+            <span id="mode-badge" class="mode-badge">拼字練習</span>
+            <span id="sub-hint" class="sub-hint"></span>
+          </div>
+          <div id="tab-strip" class="tab-strip"></div>
+        </div>
+
+        <div class="prompt-main">
+          <p id="cn-prompt" class="cn-prompt"></p>
+          <button id="btn-speak" onclick="speakPrompt()" class="speak-btn" title="朗讀英文">
+            <span id="speak-icon">🔊</span>
+            <span id="speak-label">朗讀</span>
+          </button>
+        </div>
+
+        <div class="voice-bar">
+          <div class="voice-controls">
+            <span style="color: var(--text-muted);">🎙️</span>
+            <select id="voice-select" onchange="onVoiceChange()" class="voice-select">
+              <option value="">載入系統語音中…</option>
+            </select>
+            <button id="btn-kid-voice" onclick="toggleKidVoice()" class="kid-btn active" title="切換國小小朋友聲線">
+              👧 小朋友聲線
+            </button>
+          </div>
+
+          <label class="rate-wrap">
+            <span>語速</span>
+            <input id="rate-slider" type="range" min="0.5" max="1.2" step="0.05" value="0.8"
+              oninput="onRateChange(this.value)" class="rate-slider" />
+            <span id="rate-val" class="rate-val">0.80x</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="answer-area" class="answer-area"></div>
+
+      <div id="typing-bar" class="typing-bar">
+        <span class="typing-pill">⌨️ <span id="typing-buffer"></span></span>
+        <span style="color: var(--text-muted);">按 Space / Enter 選取符合字卡</span>
+      </div>
+
+      <div id="tile-bank" class="tile-bank"></div>
+
+      <div id="feedback-box" class="feedback-box">
+        <span id="feedback-text"></span>
+      </div>
+
+      <footer class="footer-area">
+        <div class="action-row">
+          <div class="left-actions">
+            <button onclick="clearAnswer()" class="sec-btn">清除重填</button>
+            <button onclick="useHint()" class="sec-btn hint">💡 提示</button>
+          </div>
+          <button onclick="handlePrimaryAction()" id="btn-primary" class="pri-btn">檢查答案</button>
+        </div>
+        <p id="kb-hint" class="kb-hint"></p>
+      </footer>
+    </section>
+
+    <!-- Empty Unit View -->
+    <section id="empty-view" class="empty-view">
+      <div style="font-size: 28px;">📝</div>
+      <div>
+        <h2 style="font-size: 16px; color: #f1f5f9;">此單元目前尚無題目</h2>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">點擊下方按鈕開啟題庫產生器，立即新增拼字、重組、填空或聽寫題目</p>
+      </div>
+      <button type="button" onclick="openStudio()" class="pri-btn" style="padding: 8px 18px;">➕ 新增題目</button>
+    </section>
+
+    <!-- Completion Summary View -->
+    <section id="summary-view" class="summary-view">
+      <div style="font-size: 28px;">🎉</div>
+      <div>
+        <h2 style="font-size: 16px; color: #f1f5f9;">全部關卡完成！</h2>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">已完成拼字、句子重組、填空與聽寫練習</p>
+      </div>
+      <div class="summary-cards">
+        <div class="summary-card">
+          <div style="color: var(--text-muted);">總得分</div>
+          <div id="final-score" class="summary-val" style="color: var(--accent-green);">0 分</div>
+        </div>
+        <div class="summary-card">
+          <div style="color: var(--text-muted);">最高連對</div>
+          <div id="final-streak" class="summary-val" style="color: var(--accent-amber);">0 題</div>
+        </div>
+      </div>
+      <button onclick="resetAll()" class="pri-btn" style="padding: 8px 18px;">🔄 重新開始</button>
+    </section>
+  </main>
+
+  <!-- Question Bank Studio Modal -->
+  <div id="studio-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="studio-title">
+      <header class="modal-header">
+        <div>
+          <h2 id="studio-title" class="modal-title">題庫管理與產生器</h2>
+          <p class="modal-subtitle">新增或編輯的題目會直接寫入 <code id="studio-file-badge">data/unit-1.json</code></p>
+        </div>
+        <button type="button" onclick="closeStudio()" class="modal-close-btn" aria-label="關閉">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <!-- Unit Management Bar -->
+        <section class="studio-section">
+          <div class="studio-unit-row">
+            <select id="studio-unit-select" class="unit-select" onchange="onStudioUnitChange(this.value)"></select>
+            <button type="button" onclick="promptNewUnit()" class="sec-btn studio-btn-accent">＋ 新增單元</button>
+            <button type="button" onclick="promptRenameUnit()" class="sec-btn">✏️ 更名</button>
+            <button type="button" onclick="deleteCurrentUnit()" class="sec-btn studio-btn-danger">🗑️ 刪除</button>
+          </div>
+          <div class="studio-io-row">
+            <button type="button" onclick="exportUnitJson()" class="sec-btn">⬇️ 匯出本單元 JSON</button>
+            <label class="sec-btn" style="cursor: pointer;">
+              ⬆️ 匯入 JSON 覆蓋本單元
+              <input id="import-json-input" type="file" accept=".json,application/json" onchange="importUnitJson(event)" hidden />
+            </label>
+            <span id="studio-status-msg" class="studio-status-msg"></span>
+          </div>
+        </section>
+
+        <!-- Mode Tabs: Single vs Batch -->
+        <div class="studio-mode-tabs">
+          <button type="button" id="tab-studio-single" class="studio-tab active" onclick="switchStudioTab('single')">單題產生器</button>
+          <button type="button" id="tab-studio-batch" class="studio-tab" onclick="switchStudioTab('batch')">批次快速匯入</button>
+        </div>
+
+        <!-- Single Question Form -->
+        <form id="studio-form" class="studio-form" onsubmit="submitStudioQuestion(event)">
+          <div class="form-row">
+            <label class="form-field">
+              <span>題型</span>
+              <select id="q-type" onchange="renderStudioTypeFields()">
+                <option value="spelling">拼字練習 (spelling)</option>
+                <option value="sentence">句子重組 (sentence)</option>
+                <option value="fill">句子填空 (fill)</option>
+                <option value="dictation">句子聽寫 (dictation)</option>
+                <option value="dictation_word">單字聽寫 (dictation_word)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="studio-dynamic-fields" class="dynamic-fields"></div>
+
+          <div class="form-actions">
+            <button type="button" onclick="previewStudioSpeech()" class="sec-btn">🔊 試聽英文</button>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="btn-cancel-edit" onclick="cancelEditQuestion()" class="sec-btn" style="display: none;">取消編輯</button>
+              <button type="submit" id="btn-save-question" class="pri-btn">＋ 新增並寫入 JSON</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Batch Quick Import -->
+        <div id="studio-batch" class="studio-batch" style="display: none;">
+          <div class="form-row">
+            <label class="form-field">
+              <span>批次題型</span>
+              <select id="batch-type" onchange="updateBatchPlaceholder()">
+                <option value="spelling">拼字練習 (單字 | 中文 | 音標或詞性)</option>
+                <option value="sentence">句子重組 (英文句子 | 中文翻譯)</option>
+                <option value="fill">句子填空 (前段 | 空格答案 | 後段 | 干擾字1,干擾字2 | 中文)</option>
+                <option value="dictation">句子聽寫 (英文句子 | 中文提示)</option>
+                <option value="dictation_word">單字聽寫 (英文單字 | 中文提示 | 音標或詞性)</option>
+              </select>
+            </label>
+          </div>
+          <textarea id="batch-textarea" class="batch-textarea" rows="5"></textarea>
+          <div class="form-actions">
+            <span class="batch-tip">每行一題，欄位以 <code>|</code> 分隔</span>
+            <button type="button" onclick="submitBatchQuestions()" class="pri-btn">⚡ 批次產生並寫入 JSON</button>
+          </div>
+        </div>
+
+        <!-- Existing Questions List -->
+        <section class="studio-section">
+          <div class="studio-list-header">
+            <h3>本單元題目列表（<span id="studio-q-count">0</span> 題）</h3>
+          </div>
+          <div id="studio-q-list" class="studio-q-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

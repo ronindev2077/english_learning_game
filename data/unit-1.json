@@ -1,0 +1,147 @@
+[
+  {
+    "id": 1,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "動詞 · /ɪkˈsplɔːr/",
+    "cn": "探索；探險",
+    "answerText": "EXPLORE",
+    "tokens": [
+      "E",
+      "X",
+      "P",
+      "L",
+      "O",
+      "R",
+      "E"
+    ],
+    "scrambled": [
+      "L",
+      "E",
+      "R",
+      "O",
+      "X",
+      "E",
+      "P"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 2,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "每天一小步，終會帶來巨大的改變。",
+    "answerText": "Small steps every day lead to big changes.",
+    "tokens": [
+      "Small",
+      "steps",
+      "every",
+      "day",
+      "lead",
+      "to",
+      "big",
+      "changes."
+    ],
+    "scrambled": [
+      "day",
+      "big",
+      "Small",
+      "lead",
+      "changes.",
+      "every",
+      "to",
+      "steps"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 3,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "你幾歲？",
+    "answerText": "How old are you?",
+    "prefix": "How",
+    "suffix": "are you?",
+    "blankAnswer": "old",
+    "options": [
+      "old",
+      "tall",
+      "many",
+      "much"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 4,
+    "type": "dictation",
+    "badge": "聽寫測驗",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：你幾歲？）",
+    "answerText": "How old are you?",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 5,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "名詞 · /ˈfjuːtʃər/",
+    "cn": "未來；將來",
+    "answerText": "FUTURE",
+    "tokens": [
+      "F",
+      "U",
+      "T",
+      "U",
+      "R",
+      "E"
+    ],
+    "scrambled": [
+      "U",
+      "R",
+      "F",
+      "E",
+      "T",
+      "U"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 6,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "很高興認識你。",
+    "answerText": "Nice to meet you.",
+    "prefix": "Nice to",
+    "suffix": "you.",
+    "blankAnswer": "meet",
+    "options": [
+      "meet",
+      "see",
+      "look",
+      "hear"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 7,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "共 3 個字母",
+    "cn": "巨大",
+    "answerText": "BIG",
+    "tokens": [
+      "B",
+      "I",
+      "G"
+    ],
+    "scrambled": [
+      "I",
+      "G",
+      "B"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  }
+]
