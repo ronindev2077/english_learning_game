@@ -1,4 +1,5 @@
 """Lightweight local HTTP server with JSON unit API for the English Learning Game."""
+from __future__ import annotations
 
 import argparse
 import http.server

@@ -1,0 +1,324 @@
+[
+  {
+    "id": 1,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /dʒus/",
+    "cn": "果汁",
+    "answerText": "JUICE",
+    "tokens": [
+      "J",
+      "U",
+      "I",
+      "C",
+      "E"
+    ],
+    "scrambled": [
+      "C",
+      "E",
+      "J",
+      "I",
+      "U"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 2,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /ki/",
+    "cn": "鑰匙",
+    "answerText": "KEY",
+    "tokens": [
+      "K",
+      "E",
+      "Y"
+    ],
+    "scrambled": [
+      "Y",
+      "K",
+      "E"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 3,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /læmp/",
+    "cn": "燈；提燈",
+    "answerText": "LAMP",
+    "tokens": [
+      "L",
+      "A",
+      "M",
+      "P"
+    ],
+    "scrambled": [
+      "P",
+      "M",
+      "L",
+      "A"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 4,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /mæp/",
+    "cn": "地圖",
+    "answerText": "MAP",
+    "tokens": [
+      "M",
+      "A",
+      "P"
+    ],
+    "scrambled": [
+      "P",
+      "M",
+      "A"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 5,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：果汁）",
+    "answerText": "juice",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 6,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：鑰匙）",
+    "answerText": "key",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 7,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：燈）",
+    "answerText": "lamp",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 8,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：地圖）",
+    "answerText": "map",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 9,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "果汁，果汁，把它喝光。",
+    "answerText": "Juice juice drink it up",
+    "tokens": [
+      "Juice",
+      "juice",
+      "drink",
+      "it",
+      "up"
+    ],
+    "scrambled": [
+      "drink",
+      "up",
+      "Juice",
+      "it",
+      "juice"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 10,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "鑰匙，鑰匙，把它撿起來。",
+    "answerText": "Key key pick it up",
+    "tokens": [
+      "Key",
+      "key",
+      "pick",
+      "it",
+      "up"
+    ],
+    "scrambled": [
+      "it",
+      "Key",
+      "up",
+      "pick",
+      "key"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 11,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "燈，燈，照亮道路。",
+    "answerText": "Lamp lamp light up the way",
+    "tokens": [
+      "Lamp",
+      "lamp",
+      "light",
+      "up",
+      "the",
+      "way"
+    ],
+    "scrambled": [
+      "up",
+      "way",
+      "Lamp",
+      "the",
+      "light",
+      "lamp"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 12,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "地圖，地圖，給我看道路。",
+    "answerText": "Map map show me the way",
+    "tokens": [
+      "Map",
+      "map",
+      "show",
+      "me",
+      "the",
+      "way"
+    ],
+    "scrambled": [
+      "me",
+      "the",
+      "Map",
+      "way",
+      "map",
+      "show"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 13,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "果汁，果汁，把它喝光。",
+    "answerText": "Juice juice drink it up",
+    "prefix": "Juice juice",
+    "suffix": "it up",
+    "blankAnswer": "drink",
+    "options": [
+      "drink",
+      "pick",
+      "light",
+      "show"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 14,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "鑰匙，鑰匙，把它撿起來。",
+    "answerText": "Key key pick it up",
+    "prefix": "Key key",
+    "suffix": "it up",
+    "blankAnswer": "pick",
+    "options": [
+      "pick",
+      "drink",
+      "light",
+      "show"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 15,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "燈，燈，照亮道路。",
+    "answerText": "Lamp lamp light up the way",
+    "prefix": "Lamp lamp",
+    "suffix": "up the way",
+    "blankAnswer": "light",
+    "options": [
+      "light",
+      "show",
+      "drink",
+      "pick"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 16,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "地圖，地圖，給我看道路。",
+    "answerText": "Map map show me the way",
+    "prefix": "Map map",
+    "suffix": "me the way",
+    "blankAnswer": "show",
+    "options": [
+      "show",
+      "light",
+      "pick",
+      "drink"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 17,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：果汁，果汁，把它喝光。）",
+    "answerText": "Juice juice drink it up",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 18,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：鑰匙，鑰匙，把它撿起來。）",
+    "answerText": "Key key pick it up",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 19,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：燈，燈，照亮道路。）",
+    "answerText": "Lamp lamp light up the way",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 20,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：地圖，地圖，給我看道路。）",
+    "answerText": "Map map show me the way",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  }
+]
