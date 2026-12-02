@@ -80,8 +80,7 @@ class GameRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
 
     def end_headers(self) -> None:
-        if self.path.startswith("/api/") or self.path.startswith("/data/"):
-            self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
     def _send_json(self, status: int, payload) -> None:

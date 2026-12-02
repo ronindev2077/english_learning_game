@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>英文互動學習遊戲 — 護眼深色版</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body tabindex="0">
   <main id="app" class="app-container">
@@ -16,9 +16,14 @@
           <option value="">載入單元中…</option>
         </select>
       </div>
-      <button type="button" onclick="openStudio()" class="studio-trigger-btn" title="管理單元與新增題目">
-        ⚙️ 題庫管理 / 新增
-      </button>
+      <div class="unit-actions">
+        <button type="button" onclick="confirmResetUnitState()" class="unit-reset-btn" title="清除本單元的作答暫存與得分紀錄">
+          🔄 清除進度
+        </button>
+        <button type="button" onclick="openStudio()" class="studio-trigger-btn" title="管理單元與新增題目">
+          ⚙️ 題庫管理 / 新增
+        </button>
+      </div>
     </div>
 
     <!-- Top Bar: Progress & Streak/Score -->
@@ -231,6 +236,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

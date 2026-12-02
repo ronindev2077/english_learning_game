@@ -45,10 +45,82 @@ const FALLBACK_QUESTIONS = [
   }
 ];
 
+const STATE_STORAGE_KEY = 'elg_unit_states_v1';
+let unitStates = loadAllUnitStates();
+
 let UNITS = [];
 let currentUnitId = '';
 let studioOpen = false;
 let editingQuestionIdx = null;
+
+function loadAllUnitStates() {
+  try {
+    const raw = localStorage.getItem(STATE_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function persistAllUnitStates() {
+  try {
+    localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(unitStates));
+  } catch (_) {}
+}
+
+function getUnitState(unitId) {
+  if (!unitStates[unitId]) {
+    unitStates[unitId] = {
+      currentIdx: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      completed: [],
+      questionDrafts: {}
+    };
+  }
+  return unitStates[unitId];
+}
+
+function hasDraftContent(draft) {
+  if (!draft) return false;
+  if (draft.isSolved) return false;
+  if (typeof draft.textInputValue === 'string' && draft.textInputValue.trim().length > 0) return true;
+  if (Array.isArray(draft.placedIds) && draft.placedIds.some(id => id !== null)) return true;
+  return false;
+}
+
+function updateTabStyles() {
+  const drafts = currentUnitId ? getUnitState(currentUnitId).questionDrafts || {} : {};
+  QUESTIONS.forEach((_, i) => {
+    const tab = document.getElementById(`tab-${i}`);
+    if (!tab) return;
+    const cls = ['tab-btn'];
+    if (i === currentIdx) cls.push('active');
+    if (completed[i]) cls.push('done');
+    else if (hasDraftContent(drafts[i])) cls.push('draft');
+    tab.className = cls.join(' ');
+  });
+}
+
+function saveCurrentProgress() {
+  if (!currentUnitId || QUESTIONS.length === 0) return;
+  const st = getUnitState(currentUnitId);
+  st.currentIdx = currentIdx;
+  st.score = score;
+  st.streak = streak;
+  st.maxStreak = maxStreak;
+  st.completed = [...completed];
+  if (!st.questionDrafts) st.questionDrafts = {};
+  st.questionDrafts[currentIdx] = {
+    isSolved: isSolvedCurrent,
+    placedIds: [...placedIds],
+    textInputValue
+  };
+  persistAllUnitStates();
+  updateTabStyles();
+}
 
 let QUESTIONS = [];
 let currentIdx = 0;
@@ -168,14 +240,43 @@ function buildTabs() {
 
 function initQuestion(idx, autoPlayDictation = false) {
   currentIdx = idx;
-  isSolvedCurrent = false;
   typingBuffer = '';
-  textInputValue = '';
   const q = QUESTIONS[idx];
+  const st = currentUnitId ? getUnitState(currentUnitId) : null;
+  const draft = st?.questionDrafts?.[idx] || null;
+
+  isSolvedCurrent = Boolean(draft && draft.isSolved);
+  textInputValue = (draft && typeof draft.textInputValue === 'string') ? draft.textInputValue : '';
 
   if (q.type === 'spelling' || q.type === 'sentence') {
     bankTiles = q.scrambled.map((text, i) => ({ id: i, text, used: false }));
-    placedIds = q.type === 'spelling' ? new Array(q.tokens.length).fill(null) : [];
+    if (draft && Array.isArray(draft.placedIds)) {
+      if (q.type === 'spelling' && draft.placedIds.length === q.tokens.length) {
+        const seen = new Set();
+        placedIds = draft.placedIds.map(tid => {
+          if (tid !== null && tid >= 0 && tid < bankTiles.length && !seen.has(tid)) {
+            seen.add(tid);
+            bankTiles[tid].used = true;
+            return tid;
+          }
+          return null;
+        });
+      } else if (q.type === 'sentence') {
+        const seen = new Set();
+        placedIds = [];
+        draft.placedIds.forEach(tid => {
+          if (tid !== null && tid >= 0 && tid < bankTiles.length && !seen.has(tid)) {
+            seen.add(tid);
+            bankTiles[tid].used = true;
+            placedIds.push(tid);
+          }
+        });
+      } else {
+        placedIds = q.type === 'spelling' ? new Array(q.tokens.length).fill(null) : [];
+      }
+    } else {
+      placedIds = q.type === 'spelling' ? new Array(q.tokens.length).fill(null) : [];
+    }
   } else {
     bankTiles = [];
     placedIds = [];
@@ -188,16 +289,21 @@ function initQuestion(idx, autoPlayDictation = false) {
   document.getElementById('kb-hint').textContent = q.kbHint;
   document.getElementById('speak-label').textContent = isDictationType(q.type) ? '播放題目' : '朗讀';
 
-  QUESTIONS.forEach((_, i) => {
-    const tab = document.getElementById(`tab-${i}`);
-    if (tab) tab.className = i === idx ? 'tab-btn active' : 'tab-btn';
-  });
+  if (st) {
+    st.currentIdx = idx;
+    persistAllUnitStates();
+  }
+  updateTabStyles();
 
-  hideFeedback();
+  if (isSolvedCurrent) {
+    showFeedback(true, `✓ 正確！${q.answerText}`);
+  } else {
+    hideFeedback();
+  }
   updateProgress();
   renderBoard();
 
-  if (autoPlayDictation && isDictationType(q.type)) {
+  if (autoPlayDictation && isDictationType(q.type) && !isSolvedCurrent) {
     speakPrompt();
   }
 }
@@ -320,6 +426,7 @@ function renderBoard() {
       hideFeedback();
       updatePrimaryButton();
       highlightFillOptions();
+      saveCurrentProgress();
     };
     input.onkeydown = (e) => {
       if (e.key === 'Enter') {
@@ -351,6 +458,7 @@ function renderBoard() {
         hideFeedback();
         updatePrimaryButton();
         highlightFillOptions();
+        saveCurrentProgress();
       };
       tileBank.appendChild(btn);
     });
@@ -372,6 +480,7 @@ function renderBoard() {
       textInputValue = e.target.value;
       hideFeedback();
       updatePrimaryButton();
+      saveCurrentProgress();
     };
     input.onkeydown = (e) => {
       if (e.key === 'Enter') {
@@ -423,6 +532,7 @@ function selectTile(tileId) {
   tile.used = true;
   hideFeedback();
   renderBoard();
+  saveCurrentProgress();
 }
 
 function removeFromSlot(slotIdx) {
@@ -434,6 +544,7 @@ function removeFromSlot(slotIdx) {
   placedIds[slotIdx] = null;
   hideFeedback();
   renderBoard();
+  saveCurrentProgress();
 }
 
 function removeFromSentence(posIdx) {
@@ -443,11 +554,16 @@ function removeFromSentence(posIdx) {
   if (tile) tile.used = false;
   hideFeedback();
   renderBoard();
+  saveCurrentProgress();
 }
 
 function clearAnswer() {
-  if (isSolvedCurrent) return;
   const q = QUESTIONS[currentIdx];
+  if (!q) return;
+  isSolvedCurrent = false;
+  if (completed[currentIdx]) {
+    completed[currentIdx] = false;
+  }
   typingBuffer = '';
   textInputValue = '';
   if (q.type === 'spelling' || q.type === 'sentence') {
@@ -455,7 +571,9 @@ function clearAnswer() {
     placedIds = q.type === 'spelling' ? new Array(q.tokens.length).fill(null) : [];
   }
   hideFeedback();
+  updateProgress();
   renderBoard();
+  saveCurrentProgress();
 }
 
 function useHint() {
@@ -551,6 +669,7 @@ function useHint() {
 
   hideFeedback();
   renderBoard();
+  saveCurrentProgress();
 }
 
 function updatePrimaryButton() {
@@ -625,11 +744,13 @@ function handlePrimaryAction() {
     updatePrimaryButton();
     const inp = document.getElementById('inline-text-input');
     if (inp) inp.disabled = true;
+    saveCurrentProgress();
   } else {
     streak = 0;
     updateProgress();
     shakeAnswerArea();
     showFeedback(false, '✗ 還不太對喔，請檢查拼字或按「💡 提示」協助。');
+    saveCurrentProgress();
   }
 }
 
@@ -690,6 +811,7 @@ function speakPrompt() {
 }
 
 function jumpTo(idx) {
+  saveCurrentProgress();
   document.getElementById('summary-view').classList.remove('visible');
   document.getElementById('game-view').style.display = 'flex';
   initQuestion(idx, true);
@@ -702,11 +824,29 @@ function showSummary() {
   document.getElementById('final-streak').textContent = `${maxStreak} 題`;
 }
 
+function resetCurrentUnitState() {
+  if (currentUnitId) {
+    delete unitStates[currentUnitId];
+    persistAllUnitStates();
+  }
+  resetAll();
+}
+
+function confirmResetUnitState() {
+  if (!QUESTIONS.length) return;
+  if (!window.confirm('確定要清除目前單元的作答暫存與得分紀錄嗎？')) return;
+  resetCurrentUnitState();
+}
+
 function resetAll() {
   score = 0;
   streak = 0;
   maxStreak = 0;
   completed = new Array(QUESTIONS.length).fill(false);
+  if (currentUnitId && unitStates[currentUnitId]) {
+    delete unitStates[currentUnitId];
+    persistAllUnitStates();
+  }
   document.getElementById('summary-view').classList.remove('visible');
   if (QUESTIONS.length === 0) {
     document.getElementById('game-view').style.display = 'none';
@@ -829,6 +969,7 @@ document.addEventListener('keydown', (e) => {
     if (idx < q.options.length && !isSolvedCurrent) {
       textInputValue = q.options[idx];
       renderBoard();
+      saveCurrentProgress();
     }
   }
 });
@@ -994,6 +1135,10 @@ async function fetchUnitsList() {
 }
 
 async function loadUnit(unitId) {
+  if (currentUnitId && QUESTIONS.length > 0 && currentUnitId !== unitId) {
+    saveCurrentProgress();
+  }
+
   const unit = UNITS.find(u => u.id === unitId) || UNITS[0];
   if (!unit) {
     QUESTIONS = FALLBACK_QUESTIONS;
@@ -1016,7 +1161,23 @@ async function loadUnit(unitId) {
 
   unit.count = QUESTIONS.length;
   renderUnitSelectors();
-  resetAll();
+
+  const saved = unitStates[currentUnitId];
+  if (saved && QUESTIONS.length > 0) {
+    score = Number(saved.score) || 0;
+    streak = Number(saved.streak) || 0;
+    maxStreak = Number(saved.maxStreak) || 0;
+    completed = QUESTIONS.map((_, i) => Boolean(saved.completed?.[i]));
+    const targetIdx = Math.min(Math.max(Number(saved.currentIdx) || 0, 0), QUESTIONS.length - 1);
+    document.getElementById('summary-view').classList.remove('visible');
+    document.getElementById('empty-view').classList.remove('visible');
+    document.getElementById('game-view').style.display = 'flex';
+    buildTabs();
+    initQuestion(targetIdx);
+  } else {
+    resetAll();
+  }
+
   if (studioOpen) renderStudioList();
 }
 
@@ -1058,9 +1219,12 @@ async function persistUnitQuestions(nextQuestions, newTitle = null) {
 
     unit.count = normalized.length;
     if (newTitle !== null) unit.title = newTitle;
+    const questionsChanged = nextQuestions !== QUESTIONS;
     QUESTIONS = normalized;
     renderUnitSelectors();
-    resetAll();
+    if (questionsChanged) {
+      resetCurrentUnitState();
+    }
     renderStudioList();
     setStudioStatus(`✓ 已寫入 data/${unit.file}`);
     return true;
