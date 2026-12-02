@@ -1,0 +1,636 @@
+[
+  {
+    "id": 1,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /ˈbɜːrθdeɪ/",
+    "cn": "生日",
+    "answerText": "BIRTHDAY",
+    "tokens": [
+      "B",
+      "I",
+      "R",
+      "T",
+      "H",
+      "D",
+      "A",
+      "Y"
+    ],
+    "scrambled": [
+      "D",
+      "A",
+      "B",
+      "Y",
+      "I",
+      "H",
+      "R",
+      "T"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 2,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "num. 數詞 · /ˈsevən/",
+    "cn": "七",
+    "answerText": "SEVEN",
+    "tokens": [
+      "S",
+      "E",
+      "V",
+      "E",
+      "N"
+    ],
+    "scrambled": [
+      "V",
+      "N",
+      "E",
+      "S",
+      "E"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 3,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /ˈbeɪsbɔːl/",
+    "cn": "棒球",
+    "answerText": "BASEBALL",
+    "tokens": [
+      "B",
+      "A",
+      "S",
+      "E",
+      "B",
+      "A",
+      "L",
+      "L"
+    ],
+    "scrambled": [
+      "L",
+      "E",
+      "B",
+      "A",
+      "S",
+      "L",
+      "B",
+      "A"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 4,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /kaɪt/",
+    "cn": "風箏",
+    "answerText": "KITE",
+    "tokens": [
+      "K",
+      "I",
+      "T",
+      "E"
+    ],
+    "scrambled": [
+      "T",
+      "E",
+      "K",
+      "I"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 5,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /dɑːl/",
+    "cn": "洋娃娃",
+    "answerText": "DOLL",
+    "tokens": [
+      "D",
+      "O",
+      "L",
+      "L"
+    ],
+    "scrambled": [
+      "L",
+      "D",
+      "L",
+      "O"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 6,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /ˈroʊbɑːt/",
+    "cn": "機器人",
+    "answerText": "ROBOT",
+    "tokens": [
+      "R",
+      "O",
+      "B",
+      "O",
+      "T"
+    ],
+    "scrambled": [
+      "B",
+      "T",
+      "R",
+      "O",
+      "O"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 7,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /ˈbaɪsɪkl/",
+    "cn": "腳踏車",
+    "answerText": "BICYCLE",
+    "tokens": [
+      "B",
+      "I",
+      "C",
+      "Y",
+      "C",
+      "L",
+      "E"
+    ],
+    "scrambled": [
+      "C",
+      "E",
+      "B",
+      "L",
+      "Y",
+      "I",
+      "C"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 8,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "n. 名詞 · /ˈpʌzl/",
+    "cn": "拼圖",
+    "answerText": "PUZZLE",
+    "tokens": [
+      "P",
+      "U",
+      "Z",
+      "Z",
+      "L",
+      "E"
+    ],
+    "scrambled": [
+      "Z",
+      "L",
+      "P",
+      "E",
+      "Z",
+      "U"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 9,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：溜溜球）",
+    "answerText": "yo-yo",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 10,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：跳繩）",
+    "answerText": "jump rope",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 11,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：球棒；蝙蝠）",
+    "answerText": "bat",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 12,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "adj. 形容詞 · /ˈlɪtl/",
+    "cn": "小的",
+    "answerText": "LITTLE",
+    "tokens": [
+      "L",
+      "I",
+      "T",
+      "T",
+      "L",
+      "E"
+    ],
+    "scrambled": [
+      "T",
+      "E",
+      "L",
+      "I",
+      "L",
+      "T"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 13,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "adj. 形容詞 · /ʃɔːrt/",
+    "cn": "短的；矮的",
+    "answerText": "SHORT",
+    "tokens": [
+      "S",
+      "H",
+      "O",
+      "R",
+      "T"
+    ],
+    "scrambled": [
+      "R",
+      "T",
+      "S",
+      "O",
+      "H"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 14,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "adj. 形容詞 · /raʊnd/",
+    "cn": "圓形的",
+    "answerText": "ROUND",
+    "tokens": [
+      "R",
+      "O",
+      "U",
+      "N",
+      "D"
+    ],
+    "scrambled": [
+      "N",
+      "D",
+      "R",
+      "U",
+      "O"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 15,
+    "type": "spelling",
+    "badge": "拼字練習",
+    "subHint": "adj. 形容詞 · /skwer/",
+    "cn": "正方形的",
+    "answerText": "SQUARE",
+    "tokens": [
+      "S",
+      "Q",
+      "U",
+      "A",
+      "R",
+      "E"
+    ],
+    "scrambled": [
+      "A",
+      "R",
+      "S",
+      "E",
+      "Q",
+      "U"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入 A–Z 填入 · Backspace 退回 · Enter 檢查/下一題"
+  },
+  {
+    "id": 16,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：大的）",
+    "answerText": "big",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 17,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：新的）",
+    "answerText": "new",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 18,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：舊的；老的）",
+    "answerText": "old",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 19,
+    "type": "dictation_word",
+    "badge": "單字聽寫",
+    "subHint": "點擊「播放題目」聆聽單字並用鍵盤拼出",
+    "cn": "🎧 聽音拼出英文單字（提示：長的）",
+    "answerText": "long",
+    "kbHint": "⌨️ 鍵盤：聽音輸入英文單字（大小寫皆可）· Enter 檢查"
+  },
+  {
+    "id": 20,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "珍妮，祝妳生日快樂！",
+    "answerText": "Happy birthday, Jenny!",
+    "tokens": [
+      "Happy",
+      "birthday,",
+      "Jenny!"
+    ],
+    "scrambled": [
+      "Jenny!",
+      "Happy",
+      "birthday,"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 21,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "你幾歲？",
+    "answerText": "How old are you?",
+    "tokens": [
+      "How",
+      "old",
+      "are",
+      "you?"
+    ],
+    "scrambled": [
+      "are",
+      "How",
+      "you?",
+      "old"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 22,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "我七歲了。",
+    "answerText": "I'm seven years old.",
+    "tokens": [
+      "I'm",
+      "seven",
+      "years",
+      "old."
+    ],
+    "scrambled": [
+      "years",
+      "I'm",
+      "old.",
+      "seven"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 23,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "這個送給你。",
+    "answerText": "This is for you.",
+    "tokens": [
+      "This",
+      "is",
+      "for",
+      "you."
+    ],
+    "scrambled": [
+      "for",
+      "This",
+      "you.",
+      "is"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 24,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "它是什麼？我不知道。",
+    "answerText": "What is it? I don't know.",
+    "tokens": [
+      "What",
+      "is",
+      "it?",
+      "I",
+      "don't",
+      "know."
+    ],
+    "scrambled": [
+      "I",
+      "is",
+      "know.",
+      "What",
+      "don't",
+      "it?"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 25,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "它是一個小盒子。",
+    "answerText": "It's a little box.",
+    "tokens": [
+      "It's",
+      "a",
+      "little",
+      "box."
+    ],
+    "scrambled": [
+      "little",
+      "It's",
+      "box.",
+      "a"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 26,
+    "type": "sentence",
+    "badge": "句子重組",
+    "subHint": "點擊字卡或用鍵盤選取單字",
+    "cn": "它是一個大的正方形盒子。",
+    "answerText": "It's a big square box.",
+    "tokens": [
+      "It's",
+      "a",
+      "big",
+      "square",
+      "box."
+    ],
+    "scrambled": [
+      "square",
+      "a",
+      "box.",
+      "It's",
+      "big"
+    ],
+    "kbHint": "⌨️ 鍵盤：按數字 1–8 或打字配對單字 · Backspace 退回 · Enter 檢查"
+  },
+  {
+    "id": 27,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "你幾歲？",
+    "answerText": "How old are you?",
+    "prefix": "How",
+    "suffix": "are you?",
+    "blankAnswer": "old",
+    "options": [
+      "old",
+      "big",
+      "new",
+      "long"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 28,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "這個送給你。",
+    "answerText": "This is for you.",
+    "prefix": "This is",
+    "suffix": "you.",
+    "blankAnswer": "for",
+    "options": [
+      "for",
+      "to",
+      "in",
+      "on"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 29,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "我不知道。",
+    "answerText": "I don't know.",
+    "prefix": "I",
+    "suffix": "know.",
+    "blankAnswer": "don't",
+    "options": [
+      "don't",
+      "isn't",
+      "am",
+      "not"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 30,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "它是一個大盒子嗎？是的，它是。",
+    "answerText": "Is it a big box? Yes, it is.",
+    "prefix": "Is it a big box? Yes, it",
+    "suffix": ".",
+    "blankAnswer": "is",
+    "options": [
+      "is",
+      "isn't",
+      "are",
+      "am"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 31,
+    "type": "fill",
+    "badge": "句子填空",
+    "subHint": "直接輸入單字或點擊下方字卡填入空格",
+    "cn": "它是一個小盒子嗎？不，它不是。",
+    "answerText": "Is it a little box? No, it isn't.",
+    "prefix": "Is it a little box? No, it",
+    "suffix": ".",
+    "blankAnswer": "isn't",
+    "options": [
+      "isn't",
+      "is",
+      "don't",
+      "aren't"
+    ],
+    "kbHint": "⌨️ 鍵盤：直接輸入英文單字或按 1–4 選字卡 · Enter 檢查/下一題"
+  },
+  {
+    "id": 32,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：我七歲了。）",
+    "answerText": "I'm seven years old.",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 33,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：它是一個溜溜球！）",
+    "answerText": "It's a yo-yo!",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 34,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：它是一個圓形盒子嗎？）",
+    "answerText": "Is it a round box?",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  },
+  {
+    "id": 35,
+    "type": "dictation",
+    "badge": "句子聽寫",
+    "subHint": "點擊「播放題目」聆聽句子並用鍵盤輸入",
+    "cn": "🎧 聽音輸入完整英文（提示：它是正方形的。）",
+    "answerText": "It's square.",
+    "kbHint": "⌨️ 鍵盤：輸入完整英文句子（大小寫與標點皆可）· Enter 檢查"
+  }
+]
